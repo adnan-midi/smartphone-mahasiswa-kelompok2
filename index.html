@@ -13,7 +13,7 @@
 <div id="progress"></div>
 <header class="nav"><a class="logo" href="#beranda">Kelompok 2 <span>PjBL Bahasa Asing</span></a>
 <nav id="menu" aria-label="Menu utama">
-<a href="#topik" data-i18n="nav_topik">Topik</a><a href="#tim" data-i18n="nav_tim">Tim</a><a href="#survei" data-i18n="nav_survei">Survei</a><a href="#analisis" data-i18n="nav_analisis">Analisis</a><a href="#video" data-i18n="nav_video">Video</a><a href="#galeri" data-i18n="nav_galeri">Galeri</a><a href="#arsip" data-i18n="nav_arsip">Arsip</a><a href="#referensi" data-i18n="nav_ref">Referensi</a></nav>
+<a href="#topik" data-i18n="nav_topik">Topik</a><a href="#tim" data-i18n="nav_tim">Tim</a><a href="#survei" data-i18n="nav_survei">Survei</a><a href="#analisis" data-i18n="nav_analisis">Analisis</a><a href="#lanjut">Lanjutan</a><a href="#video" data-i18n="nav_video">Video</a><a href="#galeri" data-i18n="nav_galeri">Galeri</a><a href="#arsip" data-i18n="nav_arsip">Arsip</a><a href="#referensi" data-i18n="nav_ref">Referensi</a></nav>
 <button id="lang" aria-label="Ganti bahasa">EN</button><button id="theme" aria-label="Ganti tema">◐</button><button id="burger" aria-label="Buka menu">☰</button></header>
 
 <main>
@@ -53,6 +53,20 @@
 <div class="tablewrap"><table id="tbl"><thead><tr><th data-k="o">Opsi</th><th data-k="n">Jumlah</th><th data-k="p">Persen</th><th>Bar</th></tr></thead><tbody></tbody><tfoot></tfoot></table><p class="muted" id="tnote"></p></div></div>
 <h3>Kesimpulan otomatis</h3><ul id="concl" class="wide list"></ul></section>
 
+<section id="lanjut"><h2>Analisis lanjutan</h2>
+<h3>Analisis silang</h3><div class="ctrl"><select id="xSel" aria-label="Pilih analisis silang"><option value="0,6">Screen time vs begadang</option><option value="5,6">HP di tempat tidur vs begadang</option><option value="3,0">Kategori aplikasi vs screen time</option><option value="2,8">Cek HP saat kuliah vs persepsi produktivitas</option></select></div>
+<div class="tablewrap"><table id="xtab"></table></div><p class="muted">Angka = jumlah responden. Warna lebih pekat = jumlah lebih banyak. Kategori aplikasi boleh dipilih 2, jadi satu responden bisa terhitung di dua baris.</p>
+<h3>Skor ketergantungan kelompok</h3>
+<div class="split"><div class="card"><svg id="gauge" viewBox="0 0 200 120" role="img" aria-label="Meteran skor rata-rata"></svg><p id="gtxt" style="text-align:center;font-weight:800"></p></div><div class="card"><div id="dist"></div></div></div>
+<p class="muted">Rumus: pertanyaan 2, 3, 6, 7, dan 8 masing-masing diberi skor 3 (opsi A) sampai 0 (opsi D). Total 0-15: rendah 0-5, sedang 6-10, tinggi 11-15. Ini indikator kelompok untuk keperluan tugas, bukan diagnosis.</p>
+<h3>Jawaban terbuka</h3><div class="ctrl"><select id="oSel" aria-label="Pilih pertanyaan terbuka"><option value="8">No. 9 Produktivitas akademik</option><option value="9">No. 10 Cara membatasi screen time</option></select></div>
+<div id="chips" class="ctrl"></div><div id="cloud" class="cloud" aria-label="Kata yang sering muncul"></div><ul id="quotes" class="wide list"></ul></section>
+<section id="wellbeing"><h2>Tips digital wellbeing</h2><div class="grid cards">
+<div class="card"><div class="ic">🎯</div><h3>Mode Fokus</h3><p>Aktifkan saat belajar agar notifikasi non-penting tertahan.</p></div>
+<div class="card"><div class="ic">🔕</div><h3>Jangan Ganggu</h3><p>Nyalakan selama kuliah dan atur pengecualian untuk kontak penting.</p></div>
+<div class="card"><div class="ic">⏳</div><h3>Batas waktu aplikasi</h3><p>Pasang timer pada aplikasi yang paling menyita waktu.</p></div>
+<div class="card"><div class="ic">🌙</div><h3>30 menit tanpa HP sebelum tidur</h3><p>Taruh HP jauh dari kasur agar tidak begadang tanpa sadar.</p></div>
+<div class="card"><div class="ic">☀️</div><h3>Tunda cek HP pagi hari</h3><p>Beri jeda 15-30 menit setelah bangun sebelum membuka layar.</p></div></div></section>
 <section id="video"><h2 data-i18n="h_video">Video presentasi Kelompok 2</h2><div class="video" id="videoBox"></div></section>
 <section id="galeri"><h2 data-i18n="h_galeri">Galeri dokumentasi</h2><div class="grid gal" id="gal"></div></section>
 <section id="arsip"><h2 data-i18n="h_arsip">Arsip dokumen & skrip</h2><div id="docs" class="docs"></div></section>
@@ -64,5 +78,5 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
-<script src="js/i18n.js"></script><script src="js/main.js"></script><script src="js/analysis.js"></script>
+<script src="js/i18n.js"></script><script src="js/main.js"></script><script src="js/analysis.js"></script><script src="js/extra.js"></script>
 </body></html>
