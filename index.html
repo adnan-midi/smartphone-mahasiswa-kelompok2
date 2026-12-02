@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smartphone & Kehidupan Mahasiswa | Kelompok 2 PjBL Bahasa Asing</title>
+<meta name="description" content="Proyek PjBL Kelompok 2: survei dan analisis pola penggunaan smartphone pada mahasiswa.">
+<meta property="og:title" content="Smartphone & Kehidupan Mahasiswa"><meta property="og:description" content="Survei, analisis, dan video proyek PjBL Kelompok 2."><meta property="og:image" content="assets/images/cover/og-image.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icons/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="progress"></div>
+<header class="nav"><a class="logo" href="#beranda">Kelompok 2 <span>PjBL Bahasa Asing</span></a>
+<nav id="menu" aria-label="Menu utama">
+<a href="#topik" data-i18n="nav_topik">Topik</a><a href="#tim" data-i18n="nav_tim">Tim</a><a href="#survei" data-i18n="nav_survei">Survei</a><a href="#analisis" data-i18n="nav_analisis">Analisis</a><a href="#video" data-i18n="nav_video">Video</a><a href="#galeri" data-i18n="nav_galeri">Galeri</a><a href="#arsip" data-i18n="nav_arsip">Arsip</a><a href="#referensi" data-i18n="nav_ref">Referensi</a></nav>
+<button id="lang" aria-label="Ganti bahasa">EN</button><button id="theme" aria-label="Ganti tema">◐</button><button id="burger" aria-label="Buka menu">☰</button></header>
+
+<main>
+<section id="beranda" class="hero">
+<div class="hero-text"><h1 data-i18n="h1">Smartphone & Kehidupan Mahasiswa</h1>
+<p data-i18n="lead">Berapa lama kita menatap layar, dan apa dampaknya pada tidur, fokus, dan kuliah? Kelompok 2 menyurvei mahasiswa untuk mencari tahu.</p>
+<div class="btns"><a class="btn primary" id="formBtn" target="_blank" rel="noopener noreferrer" href="https://forms.gle/Wt1qKZ6oyJdcdB2q7" data-i18n="cta_form">Isi survei sekarang</a><a class="btn" href="#analisis" data-i18n="cta_an">Lihat hasil analisis</a></div></div>
+<svg class="phone" viewBox="0 0 300 380" role="img" aria-label="Ilustrasi smartphone dengan ikon aplikasi melayang">
+<rect x="85" y="20" width="130" height="260" rx="22" fill="var(--card)" stroke="var(--teal)" stroke-width="5"/><rect x="130" y="30" width="40" height="6" rx="3" fill="var(--teal)"/>
+<rect x="100" y="60" width="100" height="14" rx="7" fill="var(--orange)"/><rect x="100" y="86" width="100" height="60" rx="8" fill="var(--soft)"/><rect x="100" y="158" width="62" height="10" rx="5" fill="var(--soft)"/><rect x="100" y="176" width="80" height="10" rx="5" fill="var(--soft)"/><circle cx="150" cy="250" r="10" fill="none" stroke="var(--teal)" stroke-width="3"/>
+<g class="fl f1"><circle cx="40" cy="90" r="24" fill="#e1306c"/><text x="40" y="98" text-anchor="middle" font-size="22">📷</text></g>
+<g class="fl f2"><circle cx="262" cy="120" r="24" fill="#25d366"/><text x="262" y="128" text-anchor="middle" font-size="22">💬</text></g>
+<g class="fl f3"><circle cx="50" cy="220" r="24" fill="#1db954"/><text x="50" y="228" text-anchor="middle" font-size="22">🎵</text></g>
+<g class="fl f4"><circle cx="255" cy="250" r="24" fill="#6366f1"/><text x="255" y="258" text-anchor="middle" font-size="22">🎮</text></g>
+<g class="fl f5"><circle cx="150" cy="335" r="24" fill="#f59e0b"/><text x="150" y="343" text-anchor="middle" font-size="22">📄</text></g></svg>
+</section>
+
+<section id="topik"><h2 data-i18n="h_topik">Tentang topik</h2>
+<p class="wide" data-i18n="p_topik">Smartphone membantu belajar sekaligus mengalihkan perhatian. Survei kami berisi 10 pertanyaan dalam 4 bagian untuk memetakan kebiasaan mahasiswa. Klik kartu untuk melihat pertanyaannya.</p>
+<div class="grid cards" id="aspects"></div></section>
+
+<section id="tim"><h2 data-i18n="h_tim">Tim kami</h2><p id="teamNote" class="muted"></p><div class="grid team" id="team"></div></section>
+
+<section id="metode"><h2 data-i18n="h_metode">Metodologi</h2>
+<ul class="wide list"><li>Responden: mahasiswa.</li><li>Instrumen: Google Forms, 4 bagian, 10 pertanyaan (8 pilihan ganda, 2 terbuka).</li><li>Analisis: statistik deskriptif (jumlah dan persentase).</li><li>Keterbatasan: sampel kecil, data berdasarkan pengakuan responden, bukan diagnosis.</li></ul></section>
+
+<section id="survei"><h2 data-i18n="h_survei">Survei</h2>
+<a class="btn primary big" target="_blank" rel="noopener noreferrer" href="https://forms.gle/Wt1qKZ6oyJdcdB2q7" data-i18n="cta_form2">Isi survei di Google Forms</a>
+<div id="qa" class="acc"></div></section>
+
+<section id="analisis"><h2 data-i18n="h_an">Analisis hasil</h2>
+<p id="dummy" class="warn" hidden>Data contoh. Ganti data/survey-responses.csv dengan hasil asli, lalu ubah isDummyData menjadi false di data/config.json.</p>
+<label class="btn small">Pratinjau CSV lokal <input type="file" id="csvIn" accept=".csv" hidden></label>
+<div class="stats" id="stats"></div>
+<div class="ctrl"><select id="qSel" aria-label="Pilih pertanyaan"></select><button class="btn small" id="chType">Ganti grafik</button><button class="btn small" id="dl">Unduh tabel CSV</button><button class="btn small" onclick="print()">Cetak / PDF</button></div>
+<div class="split"><div class="chartbox"><canvas id="chart" aria-label="Grafik hasil survei" role="img"></canvas></div>
+<div class="tablewrap"><table id="tbl"><thead><tr><th data-k="o">Opsi</th><th data-k="n">Jumlah</th><th data-k="p">Persen</th><th>Bar</th></tr></thead><tbody></tbody><tfoot></tfoot></table><p class="muted" id="tnote"></p></div></div>
+<h3>Kesimpulan otomatis</h3><ul id="concl" class="wide list"></ul></section>
+
+<section id="video"><h2 data-i18n="h_video">Video presentasi Kelompok 2</h2><div class="video" id="videoBox"></div></section>
+<section id="galeri"><h2 data-i18n="h_galeri">Galeri dokumentasi</h2><div class="grid gal" id="gal"></div></section>
+<section id="arsip"><h2 data-i18n="h_arsip">Arsip dokumen & skrip</h2><div id="docs" class="docs"></div></section>
+<section id="referensi"><h2 data-i18n="h_ref">Referensi</h2><ol id="refs" class="wide list"></ol></section>
+</main>
+
+<a class="fab btn primary" target="_blank" rel="noopener noreferrer" href="https://forms.gle/Wt1qKZ6oyJdcdB2q7" data-i18n="cta_form">Isi survei</a>
+<footer><p id="foot"></p><p><a href="#beranda">Kembali ke atas</a> · <button id="copy" class="linkbtn">Salin link website</button> · <a id="repo" href="#">GitHub</a></p></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+<script src="js/i18n.js"></script><script src="js/main.js"></script><script src="js/analysis.js"></script>
+</body></html>
