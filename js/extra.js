@@ -1,8 +1,8 @@
 // ===== Analisis lanjutan: tabulasi silang, skor ketergantungan, jawaban terbuka =====
 // Tema jawaban terbuka berbasis kata kunci (EN). Ubah/ tambah sesuai jawaban asli.
-const THEMES={8:{'Produktif / membantu':/product|help|useful|quick/i,'Distraksi / mengganggu':/distract|notification|waste|scroll|social/i,'Mode Fokus':/focus/i},
-9:{'Screen Time / timer aplikasi':/screen time|timer|limit/i,'Jangan Ganggu':/do not disturb|dnd/i,'Mode Fokus / simpan HP':/focus|bag/i,'Belum pernah':/not really|never|no\b/i}};
-const STOP=new Set('the a an and or but to of in on for with is it my i me so at as be are was this that when yes not really'.split(' '));
+const THEMES={8:{'Produktif / membantu':/product|help|useful|quick|produktif|membantu|berguna|cepat/i,'Distraksi / mengganggu':/distract|notification|waste|scroll|social|distraksi|ganggu|notifikasi|buang|medsos|sosmed/i,'Mode Fokus':/focus|fokus/i},
+9:{'Screen Time / timer aplikasi':/screen time|timer|limit|batas|pembatas/i,'Jangan Ganggu':/do not disturb|dnd|jangan ganggu/i,'Mode Fokus / simpan HP':/focus|fokus|bag|tas/i,'Belum pernah':/not really|never|no\b|belum|tidak pernah|tidak/i}};
+const STOP=new Set('yang dan di ke dari untuk saya aku ini itu juga the a an and or but to of in on for with is it my i me so at as be are was this that when yes not really'.split(' '));
 // Kembalikan label dan fungsi pencocok untuk satu pertanyaan (pilihan ganda atau tema)
 function dim(qi){const q=QS[qi];
  if(!q.open)return{labels:q.optionsEn.map((_,i)=>(q.optionsId[i]).slice(0,26)),idx:r=>q.optionsEn.map((o,i)=>(r[qi]||'').includes(o)?i:-1).filter(i=>i>=0)};
