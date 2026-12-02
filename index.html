@@ -35,13 +35,14 @@
 <p class="wide" data-i18n="p_topik">Smartphone membantu belajar sekaligus mengalihkan perhatian. Survei kami berisi 10 pertanyaan dalam 4 bagian untuk memetakan kebiasaan mahasiswa. Klik kartu untuk melihat pertanyaannya.</p>
 <div class="grid cards" id="aspects"></div></section>
 
-<section id="tim"><h2 data-i18n="h_tim">Tim kami</h2><p id="teamNote" class="muted"></p><div class="grid team" id="team"></div></section>
+<section id="tim"><h2 data-i18n="h_tim">Tim kami</h2><p id="teamNote" class="muted"></p><div class="ctrl"><button class="btn small" id="tEdit">✏️ Mode edit</button><button class="btn small" id="tExp" hidden>Ekspor team.json</button></div><p id="tHelp" class="muted" hidden>Foto harus ditaruh manual di assets/images/team/, lalu isi kolom path foto. Perubahan di sini hanya tersimpan di browser Anda sampai Anda mengekspor team.json dan menaruhnya di folder data/.</p><div class="grid team" id="team"></div></section>
 
 <section id="metode"><h2 data-i18n="h_metode">Metodologi</h2>
 <ul class="wide list"><li>Responden: mahasiswa.</li><li>Instrumen: Google Forms, 4 bagian, 10 pertanyaan (8 pilihan ganda, 2 terbuka).</li><li>Analisis: statistik deskriptif (jumlah dan persentase).</li><li>Keterbatasan: sampel kecil, data berdasarkan pengakuan responden, bukan diagnosis.</li></ul></section>
 
 <section id="survei"><h2 data-i18n="h_survei">Survei</h2>
 <a class="btn primary big" target="_blank" rel="noopener noreferrer" href="https://forms.gle/Wt1qKZ6oyJdcdB2q7" data-i18n="cta_form2">Isi survei di Google Forms</a>
+<div class="qrbox"><div id="qr" aria-label="QR code survei" role="img"></div><p class="muted">Pindai dengan kamera HP untuk membuka survei.</p></div>
 <div id="qa" class="acc"></div></section>
 
 <section id="analisis"><h2 data-i18n="h_an">Analisis hasil</h2>
@@ -71,7 +72,10 @@
 <div class="card quiz" id="quiz" aria-live="polite"></div><p class="muted">Jawaban kuis tidak dikirim ke mana pun. Hasilnya hanya gambaran umum, bukan diagnosis.</p></section>
 <section id="video"><h2 data-i18n="h_video">Video presentasi Kelompok 2</h2><div class="video" id="videoBox"></div></section>
 <section id="galeri"><h2 data-i18n="h_galeri">Galeri dokumentasi</h2><div class="grid gal" id="gal"></div></section>
-<section id="arsip"><h2 data-i18n="h_arsip">Arsip dokumen & skrip</h2><div id="docs" class="docs"></div></section>
+<section id="arsip"><h2 data-i18n="h_arsip">Arsip dokumen & skrip</h2><div id="docs" class="docs"></div>
+<h3>Editor naskah video</h3><p class="muted">Tersimpan otomatis di browser ini. Untuk dipublikasikan, unduh file lalu taruh di docs/scripts/ dan daftarkan di data/documents.json.</p>
+<div class="tablewrap"><table id="sc"><thead><tr><th>No</th><th>Adegan</th><th>Pembicara</th><th>Dialog / narasi</th><th>Detik</th><th>Aksi</th></tr></thead><tbody></tbody></table></div>
+<div class="ctrl"><button class="btn small" id="scAdd">Tambah adegan</button><button class="btn small" id="scTxt">Unduh .txt</button><button class="btn small" id="scMd">Unduh .md</button><strong id="scTot"></strong></div></section>
 <section id="glosarium"><h2>Glosarium Indonesia-Inggris</h2><input id="glq" class="search" type="search" placeholder="Cari istilah..." aria-label="Cari istilah">
 <div class="tablewrap"><table><thead><tr><th>Inggris</th><th>Indonesia</th><th>Contoh kalimat</th></tr></thead><tbody id="gl"></tbody></table></div></section>
 <section id="referensi"><h2 data-i18n="h_ref">Referensi</h2><ol id="refs" class="wide list"></ol></section>
@@ -79,9 +83,10 @@
 <dialog id="lb" aria-label="Foto diperbesar"><img id="lbImg" alt=""><p id="lbCap"></p><button class="btn small" id="lbPrev">‹</button> <button class="btn small" id="lbNext">›</button> <button class="btn small" id="lbX">Tutup</button></dialog>
 
 <a class="fab btn primary" target="_blank" rel="noopener noreferrer" href="https://forms.gle/Wt1qKZ6oyJdcdB2q7" data-i18n="cta_form">Isi survei</a>
-<footer><p id="foot"></p><p><a href="#beranda">Kembali ke atas</a> · <button id="copy" class="linkbtn">Salin link website</button> · <a id="repo" href="#">GitHub</a></p></footer>
+<footer><p id="foot"></p><p><a href="#beranda">Kembali ke atas</a> · <button id="copy" class="linkbtn">Salin link website</button> · <button id="bkExp" class="linkbtn">Ekspor cadangan</button> · <label class="linkbtn">Impor cadangan<input type="file" id="bkImp" accept=".json" hidden></label> · <a id="repo" href="#">GitHub</a></p></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
-<script src="js/i18n.js"></script><script src="js/main.js"></script><script src="js/analysis.js"></script><script src="js/extra.js"></script><script src="js/quiz.js"></script><script src="js/glossary.js"></script><script src="js/gallery.js"></script>
+<script src="js/i18n.js"></script><script src="js/main.js"></script><script src="js/analysis.js"></script><script src="js/extra.js"></script><script src="js/quiz.js"></script><script src="js/glossary.js"></script><script src="js/gallery.js"></script><script src="js/team.js"></script><script src="js/script-editor.js"></script><script src="js/backup.js"></script>
 </body></html>
