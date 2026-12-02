@@ -27,7 +27,7 @@ function drawConcl(){const a=share(0,'t').sort((x,y)=>y.n-x.n)[0],ap=share(3,'re
  $('#concl').innerHTML=[`Dari ${ROWS.length} responden, kategori screen time terbanyak adalah "${a.o}" (${a.p}%).`,`Kategori aplikasi yang paling banyak dipilih: "${ap.o}" (${ap.p}% responden).`,`${sumPct(5,[0,1])}% responden memakai HP di tempat tidur setiap malam dan ${sumPct(6,[0,1])}% pernah begadang karena HP.`,`${ds}% responden sangat sering mengecek HP saat belajar atau kuliah.`].map(x=>`<li>${esc(x)}</li>`).join('')}
 
 function renderAll(){$('#qSel').innerHTML=QS.filter(q=>!q.open).map(q=>`<option value="${q.id-1}">${q.id}. ${esc((LANG==='id'?q.idn:q.en).slice(0,60))}</option>`).join('');
- drawStats();drawConcl();drawTable(+$('#qSel').value||0)}
+ drawStats();drawConcl();drawTable(+$('#qSel').value||0);if(window.drawExtra)drawExtra()}
 function initAnalysis(cfg){
  $('#dummy').hidden=!cfg.isDummyData;
  fetch('data/survey-responses.csv').then(r=>r.text()).then(t=>{ROWS=parseRows(t);renderAll()});
