@@ -67,16 +67,21 @@
 <div class="card"><div class="ic">⏳</div><h3>Batas waktu aplikasi</h3><p>Pasang timer pada aplikasi yang paling menyita waktu.</p></div>
 <div class="card"><div class="ic">🌙</div><h3>30 menit tanpa HP sebelum tidur</h3><p>Taruh HP jauh dari kasur agar tidak begadang tanpa sadar.</p></div>
 <div class="card"><div class="ic">☀️</div><h3>Tunda cek HP pagi hari</h3><p>Beri jeda 15-30 menit setelah bangun sebelum membuka layar.</p></div></div></section>
+<section id="kuis"><h2>Kuis mini: seberapa besar ketergantungan HP-mu?</h2>
+<div class="card quiz" id="quiz" aria-live="polite"></div><p class="muted">Jawaban kuis tidak dikirim ke mana pun. Hasilnya hanya gambaran umum, bukan diagnosis.</p></section>
 <section id="video"><h2 data-i18n="h_video">Video presentasi Kelompok 2</h2><div class="video" id="videoBox"></div></section>
 <section id="galeri"><h2 data-i18n="h_galeri">Galeri dokumentasi</h2><div class="grid gal" id="gal"></div></section>
 <section id="arsip"><h2 data-i18n="h_arsip">Arsip dokumen & skrip</h2><div id="docs" class="docs"></div></section>
+<section id="glosarium"><h2>Glosarium Indonesia-Inggris</h2><input id="glq" class="search" type="search" placeholder="Cari istilah..." aria-label="Cari istilah">
+<div class="tablewrap"><table><thead><tr><th>Inggris</th><th>Indonesia</th><th>Contoh kalimat</th></tr></thead><tbody id="gl"></tbody></table></div></section>
 <section id="referensi"><h2 data-i18n="h_ref">Referensi</h2><ol id="refs" class="wide list"></ol></section>
 </main>
+<dialog id="lb" aria-label="Foto diperbesar"><img id="lbImg" alt=""><p id="lbCap"></p><button class="btn small" id="lbPrev">‹</button> <button class="btn small" id="lbNext">›</button> <button class="btn small" id="lbX">Tutup</button></dialog>
 
 <a class="fab btn primary" target="_blank" rel="noopener noreferrer" href="https://forms.gle/Wt1qKZ6oyJdcdB2q7" data-i18n="cta_form">Isi survei</a>
 <footer><p id="foot"></p><p><a href="#beranda">Kembali ke atas</a> · <button id="copy" class="linkbtn">Salin link website</button> · <a id="repo" href="#">GitHub</a></p></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
-<script src="js/i18n.js"></script><script src="js/main.js"></script><script src="js/analysis.js"></script><script src="js/extra.js"></script>
+<script src="js/i18n.js"></script><script src="js/main.js"></script><script src="js/analysis.js"></script><script src="js/extra.js"></script><script src="js/quiz.js"></script><script src="js/glossary.js"></script><script src="js/gallery.js"></script>
 </body></html>
