@@ -47,3 +47,5 @@ dialog{border:0;border-radius:14px;padding:16px;max-width:92vw;background:var(--
 .qrbox{display:flex;gap:16px;align-items:center;margin:18px 0;flex-wrap:wrap}#qr svg{width:140px;height:140px;background:#fff;padding:8px;border-radius:10px}
 .member input,.member textarea{width:100%;margin:3px 0;padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit;font-size:.85rem}
 #sc input,#sc textarea{width:100%;min-width:90px;padding:5px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit;font-size:.85rem}#sc td button{border:0;background:none;cursor:pointer;color:var(--ink);font-size:1rem}
+
+@media print{.rv{opacity:1;transform:none}}
