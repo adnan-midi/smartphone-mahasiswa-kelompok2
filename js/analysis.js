@@ -17,17 +17,19 @@ function drawTable(qi){const q=QS[qi],c=share(qi,'resp');if(q.multi)c.forEach(x=
  CH=new Chart($('#chart'),{type:CTYPE,data:{labels:c.map(x=>x.o.length>28?x.o.slice(0,26)+'…':x.o),datasets:[{data:c.map(x=>x.n),backgroundColor:['#0d9488','#e8630a','#6366f1','#f59e0b','#e1306c']}]},
   options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:CTYPE==='doughnut',position:'bottom'},title:{display:true,text:`${q.id}. ${(LANG==='id'?q.idn:q.en).slice(0,70)}…`}}}})}
 
-function top(qi){const c=share(qi,'resp').sort((a,b)=>b.n-a.n);return c[0]}
+function topOpt(qi){const c=share(qi,'resp').sort((a,b)=>b.n-a.n);return c[0]}
 function sumPct(qi,idx){return pct(idx.reduce((a,i)=>a+count(qi)[i].n,0),ROWS.length)}
-function drawStats(){const t=top(0);
- const st=[[ROWS.length,'Total responden'],[t.o,'Screen time terbanyak ('+t.p+'%)'],[sumPct(5,[0,1])+'%','Pakai HP di tempat tidur setiap malam'],[sumPct(6,[0,1])+'%','Pernah begadang karena HP']];
- $('#stats').innerHTML=st.map(s=>`<div class="stat"><b>${s[0]}</b>${s[1]}</div>`).join('');
- document.querySelectorAll('.stat b').forEach(b=>{const n=parseFloat(b.textContent);if(!isNaN(n)&&String(n)===b.textContent.replace('%','').trim()||/^\d+(\.\d+)?%?$/.test(b.textContent)){const suf=b.textContent.endsWith('%')?'%':'',end=n,t0=performance.now();(function f(t){const k=Math.min((t-t0)/900,1);b.textContent=Math.round(end*k*10)/10+suf;if(k<1)requestAnimationFrame(f)})(t0)}})}
+function drawStats(){const t=topOpt(0);
+ const st=[[ROWS.length,'','Total responden'],[t.o,'','Screen time terbanyak ('+t.p+'%)'],[sumPct(5,[0,1]),'%','Pakai HP di tempat tidur setiap malam'],[sumPct(6,[0,1]),'%','Pernah begadang karena HP']];
+ $('#stats').innerHTML=st.map((x,i)=>`<div class="stat"><b data-i="${i}">${typeof x[0]==='number'?0:esc(x[0])}${typeof x[0]==='number'?x[1]:''}</b>${esc(x[2])}</div>`).join('');
+ st.forEach((x,i)=>{if(typeof x[0]!=='number')return;const b=document.querySelector(`.stat b[data-i="${i}"]`),t0=performance.now();
+  (function f(now){const k=Math.min((now-t0)/900,1);b.textContent=(Math.round(x[0]*k*10)/10)+x[1];if(k<1)requestAnimationFrame(f)})(t0)})}
 function drawConcl(){const a=share(0,'t').sort((x,y)=>y.n-x.n)[0],ap=share(3,'resp').sort((x,y)=>y.n-x.n)[0],ds=sumPct(2,[0]);
  $('#concl').innerHTML=[`Dari ${ROWS.length} responden, kategori screen time terbanyak adalah "${a.o}" (${a.p}%).`,`Kategori aplikasi yang paling banyak dipilih: "${ap.o}" (${ap.p}% responden).`,`${sumPct(5,[0,1])}% responden memakai HP di tempat tidur setiap malam dan ${sumPct(6,[0,1])}% pernah begadang karena HP.`,`${ds}% responden sangat sering mengecek HP saat belajar atau kuliah.`].map(x=>`<li>${esc(x)}</li>`).join('')}
 
-function renderAll(){$('#qSel').innerHTML=QS.filter(q=>!q.open).map(q=>`<option value="${q.id-1}">${q.id}. ${esc((LANG==='id'?q.idn:q.en).slice(0,60))}</option>`).join('');
- drawStats();drawConcl();drawTable(+$('#qSel').value||0);if(window.drawExtra)drawExtra()}
+function onLang(){if(!ROWS.length)return;renderAll();if(typeof drawQuiz==='function')drawQuiz()}
+function renderAll(){const keepQ=$('#qSel').value;$('#qSel').innerHTML=QS.filter(q=>!q.open).map(q=>`<option value="${q.id-1}">${q.id}. ${esc((LANG==='id'?q.idn:q.en).slice(0,60))}</option>`).join('');
+ if(keepQ)$('#qSel').value=keepQ;drawStats();drawConcl();drawTable(+$('#qSel').value||0);if(window.drawExtra)drawExtra()}
 function initAnalysis(cfg){
  $('#dummy').hidden=!cfg.isDummyData;
  fetch('data/survey-responses.csv').then(r=>r.text()).then(t=>{ROWS=parseRows(t);renderAll()});
