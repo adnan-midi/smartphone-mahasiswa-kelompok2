@@ -1,0 +1,46 @@
+// ===== Inti situs: tema, bahasa, navigasi, dan konten dari folder data/ =====
+const $=s=>document.querySelector(s);
+let LANG='id',CFG={},QS=[];
+const getJSON=u=>fetch(u).then(r=>{if(!r.ok)throw Error(u);return r.json()});
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function applyLang(){document.documentElement.lang=LANG;
+ document.querySelectorAll('[data-i18n]').forEach(e=>{const t=I18N[LANG][e.dataset.i18n];if(t)e.textContent=t});
+ $('#lang').textContent=LANG==='id'?'EN':'ID';if(QS.length){renderAspects();renderSurvey()}}
+$('#lang').onclick=()=>{LANG=LANG==='id'?'en':'id';applyLang()};
+$('#theme').onclick=()=>{const d=document.documentElement;d.dataset.theme=d.dataset.theme==='dark'?'light':'dark'};
+if(matchMedia('(prefers-color-scheme:dark)').matches)document.documentElement.dataset.theme='dark';
+$('#burger').onclick=()=>$('#menu').classList.toggle('show');
+$('#menu').onclick=()=>$('#menu').classList.remove('show');
+$('#copy').onclick=()=>navigator.clipboard.writeText(location.href).then(()=>$('#copy').textContent='Link tersalin');
+
+addEventListener('scroll',()=>{const h=document.documentElement;$('#progress').style.width=h.scrollTop/(h.scrollHeight-h.clientHeight)*100+'%'},{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');
+ const l=$('#menu a[href="#'+e.target.id+'"]');if(l){document.querySelectorAll('#menu a').forEach(a=>a.classList.remove('on'));l.classList.add('on')}}}),{threshold:.2});
+document.querySelectorAll('section').forEach(s=>{s.classList.add('rv');io.observe(s)});
+
+const ICONS={1:'⏱️',2:'📱',3:'🌙',4:'🧠'};
+function renderAspects(){const secs={};QS.forEach(q=>(secs[q.section]??=[]).push(q));
+ $('#aspects').innerHTML=Object.entries(secs).map(([k,a])=>`<button class="card click" aria-expanded="false"><div class="ic">${ICONS[k]}</div><h3>${esc(LANG==='id'?a[0].sectionId:a[0].sectionEn)}</h3><ul class="more">${a.map(q=>`<li>${esc(LANG==='id'?q.idn:q.en)}</li>`).join('')}</ul></button>`).join('');
+ document.querySelectorAll('#aspects .card').forEach(c=>c.onclick=()=>{c.classList.toggle('open');c.setAttribute('aria-expanded',c.classList.contains('open'))})}
+function renderSurvey(){$('#qa').innerHTML=QS.map(q=>`<details><summary>${q.id}. ${esc(LANG==='id'?q.idn:q.en)}</summary>${q.open?'<p class="muted">Pertanyaan terbuka / Open question</p>':`<ul>${(LANG==='id'?q.optionsId:q.optionsEn).map(o=>`<li>${esc(o)}</li>`).join('')}</ul>`}</details>`).join('')}
+
+function renderTeam(t){$('#team').innerHTML=t.map(m=>`<article class="card member"><img src="${esc(m.photo)}" alt="Foto ${esc(m.name)}" loading="lazy" onerror="this.outerHTML='<div class=avatar aria-hidden=true>${esc(m.name[0])}</div>'"><h3>${esc(m.name)}</h3>${m.badge?`<span class="badge">${esc(m.badge)}</span>`:''}<p><b>${esc(m.role)}</b><br><span class="muted">NIM: ${esc(m.nim)}</span></p><ul>${m.tasks.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></article>`).join('')}
+
+function renderVideo(v){const b=$('#videoBox');let u=v.url||'';
+ const yt=u.match(/(?:youtu\.be\/|v=|embed\/)([\w-]{11})/),dr=u.match(/drive\.google\.com\/file\/d\/([\w-]+)/);
+ if(yt)b.innerHTML=`<iframe src="https://www.youtube.com/embed/${yt[1]}" title="Video presentasi" allowfullscreen loading="lazy"></iframe>`;
+ else if(dr)b.innerHTML=`<iframe src="https://drive.google.com/file/d/${dr[1]}/preview" title="Video presentasi" allowfullscreen loading="lazy"></iframe>`;
+ else if(v.type==='file')b.innerHTML=`<video controls preload="metadata" poster="${esc(v.poster)}" src="${esc(v.file)}"></video>`;
+ else b.innerHTML='<div style="padding:24px"><h3>Video belum ditambahkan</h3><ol style="text-align:left"><li>Unggah video ke YouTube (Unlisted).</li><li>Buka data/config.json.</li><li>Tempel link di "video.url", lalu commit.</li></ol></div>'}
+
+Promise.all([getJSON('data/config.json'),getJSON('data/team.json'),getJSON('data/survey-questions.json'),getJSON('data/gallery.json'),getJSON('data/documents.json'),getJSON('data/references.json')])
+.then(([c,t,q,g,d,r])=>{CFG=c;QS=q;
+ $('#formBtn').href=c.formUrl;$('#repo').href=c.repoUrl;
+ $('#foot').textContent=`${c.group} · ${c.course} · ${c.lecturer} · ${c.university} · ${c.year}`;
+ renderTeam(t);renderVideo(c.video);applyLang();
+ $('#gal').innerHTML=g.length?g.map(x=>`<figure class="card" style="margin:0;padding:8px"><img src="${esc(x.src)}" alt="${esc(x.caption)}" loading="lazy"><figcaption class="muted">${esc(x.caption)}</figcaption></figure>`).join(''):'<p class="muted">Belum ada foto. Taruh foto di assets/images/gallery/ lalu daftarkan di data/gallery.json.</p>';
+ $('#docs').innerHTML=d.map(x=>`<div class="card"><div>📄 <b>${esc(x.title)}</b> <span class="muted">(${esc(x.type)}, ${esc(x.date)})</span></div><div><a class="btn small" href="${esc(x.file)}" download>Unduh</a> ${x.drive?`<a class="btn small" target="_blank" rel="noopener noreferrer" href="${esc(x.drive)}">Google Drive</a>`:''}</div></div>`).join('');
+ $('#refs').innerHTML=r.map(x=>`<li>${esc(x.cite)}</li>`).join('');
+ initAnalysis(c,q);
+}).catch(e=>{document.body.insertAdjacentHTML('afterbegin',`<p class="warn" style="margin:0;padding:14px">Data gagal dimuat (${esc(e.message)}). Jalankan server lokal: <code>python -m http.server</code> lalu buka http://localhost:8000</p>`)});
