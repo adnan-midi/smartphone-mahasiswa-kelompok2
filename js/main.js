@@ -38,9 +38,9 @@ Promise.all([getJSON('data/config.json'),getJSON('data/team.json'),getJSON('data
 .then(([c,t,q,g,d,r])=>{CFG=c;QS=q;
  $('#formBtn').href=c.formUrl;$('#repo').href=c.repoUrl;
  $('#foot').textContent=`${c.group} · ${c.course} · ${c.lecturer} · ${c.university} · ${c.year}`;
- renderTeam(t);renderVideo(c.video);applyLang();
+ window.TEAM=t;initTeamEdit();renderVideo(c.video);applyLang();
  $('#gal').innerHTML=g.length?g.map(x=>`<figure class="card" style="margin:0;padding:8px"><img src="${esc(x.src)}" alt="${esc(x.caption)}" loading="lazy"><figcaption class="muted">${esc(x.caption)}</figcaption></figure>`).join(''):'<p class="muted">Belum ada foto. Taruh foto di assets/images/gallery/ lalu daftarkan di data/gallery.json.</p>';
  $('#docs').innerHTML=d.map(x=>`<div class="card"><div>📄 <b>${esc(x.title)}</b> <span class="muted">(${esc(x.type)}, ${esc(x.date)})</span></div><div><a class="btn small" href="${esc(x.file)}" download>Unduh</a> ${x.drive?`<a class="btn small" target="_blank" rel="noopener noreferrer" href="${esc(x.drive)}">Google Drive</a>`:''}</div></div>`).join('');
  $('#refs').innerHTML=r.map(x=>`<li>${esc(x.cite)}</li>`).join('');
- initAnalysis(c,q);
+ initAnalysis(c,q);makeQR(c.formUrl);
 }).catch(e=>{document.body.insertAdjacentHTML('afterbegin',`<p class="warn" style="margin:0;padding:14px">Data gagal dimuat (${esc(e.message)}). Jalankan server lokal: <code>python -m http.server</code> lalu buka http://localhost:8000</p>`)});
