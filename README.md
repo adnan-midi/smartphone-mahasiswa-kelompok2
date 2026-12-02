@@ -2,7 +2,7 @@
 
 Website proyek PjBL Bahasa Asing, **Kelompok 2**: survei dan analisis pola penggunaan smartphone pada mahasiswa. HTML, CSS, dan JavaScript murni, tanpa build.
 
-**Demo:** https://USERNAME.github.io/NAMA-REPO/
+**Demo:** https://adnan-midi.github.io/smartphone-mahasiswa-kelompok2/
 
 ## Fitur
 Hero ilustrasi SVG, mode gelap/terang, ID/EN, profil tim, survei dan tombol Google Forms, analisis interaktif (grafik, tabel urut, kesimpulan otomatis, unduh CSV), video, galeri, arsip dokumen/skrip, referensi.
