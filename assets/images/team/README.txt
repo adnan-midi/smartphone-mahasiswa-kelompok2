@@ -1,1 +1,1 @@
-Taruh file di sini (lihat README).
+Foto anggota: ganti file .svg dengan foto .jpg lalu ubah path di data/team.json.
